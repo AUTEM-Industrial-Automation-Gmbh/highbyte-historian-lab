@@ -1,0 +1,38 @@
+# HighByte
+highbyte/data/*
+highbyte/image/*.tar
+!highbyte/data/.gitkeep
+!highbyte/image/.gitkeep
+
+# Mosquitto
+mosquitto/data/*
+mosquitto/log/*
+!mosquitto/data/.gitkeep
+!mosquitto/log/.gitkeep
+
+# Ignition
+ignition/data/*
+
+# Docker
+.env
+docker-compose.override.yml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+highbyte/

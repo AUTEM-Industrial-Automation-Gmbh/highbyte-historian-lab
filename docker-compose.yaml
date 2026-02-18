@@ -1,0 +1,64 @@
+services:
+  # ============================================
+  # HighByte Intelligence Hub
+  # ============================================
+  highbyte:
+    image: highbyte:4.3.3
+    container_name: highbyte
+    user: "0:0"
+    ports:
+      - "45245:45245" # REST API
+      - "1885:1885" # Internal MQTT Broker
+      - "8885:8885" # REST data server
+      - "45345:45345" # MCP server
+    volumes:
+      - ./highbyte/data:/usr/local/highbyte/appData
+    restart: unless-stopped
+
+  # ============================================
+  # TimescaleDB (PostgreSQL time-series database)
+  # ============================================
+  timescaledb:
+    image: timescale/timescaledb:2.21.0-pg16
+    container_name: timescaledb
+    hostname: timescaledb
+    ports:
+      - "5432:5432"
+    volumes:
+      - timescaledb-data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=postgres
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # OPC-UA Simulator (pour générer des données)
+  # ============================================
+  opcua-simulator:
+    image: mcr.microsoft.com/iotedge/opc-plc:latest
+    container_name: opcua-simulator
+    hostname: opcua-simulator
+    ports:
+      - "50000:50000"
+    command: >
+      --pn=50000
+      --autoaccept
+      --unsecuretransport
+      --sph
+      --fn=5
+      --fr=1
+      --ft=uint
+    restart: unless-stopped
+
+networks:
+  default:
+    name: industrial-lab
+
+volumes:
+  timescaledb-data:
