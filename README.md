@@ -25,9 +25,9 @@ sudo docker load -i HighByte-Intelligence-Hub-4.X.X_Docker_Build_xxx.tar
 ```mermaid
 graph LR
     subgraph Docker Network: industrial-lab
-        OPC["🏭 OPC-UA Simulator\n:50000"]
-        HB["⚙️ HighByte Intelligence Hub\nModel / Instance / Pipeline\n:45245"]
-        TS["🗄️ TimescaleDB\nHypertable\n:5432"]
+        OPC["OPC-UA Simulator"]
+        HB["HighByte Intelligence Hub Model / Instance / Pipeline"]
+        TS["TimescaleDB Hypertable"]
     end
 
     OPC -- "OPC-UA Read" --> HB
@@ -92,10 +92,10 @@ graph LR
 
 ```mermaid
 graph TD
-    A["1️⃣ Create Connections\nOPC-UA & TimescaleDB"] --> B["2️⃣ Create a Data Model\nDefine attributes"]
-    B --> C["3️⃣ Create a Model Instance\nMap OPC-UA tags to model"]
-    C --> D["4️⃣ Create a Pipeline\nSource → Destination"]
-    D --> E["✅ Verify Data\nin TimescaleDB"]
+    A["Create Connections OPC-UA & TimescaleDB"] --> B["Create a Data Model Define attributes"]
+    B --> C["Create a Model Instance Map OPC-UA tags to model"]
+    C --> D["Create a Pipeline Source → Destination"]
+    D --> E["Verify Data in TimescaleDB"]
 ```
 
 ---
@@ -106,11 +106,11 @@ graph TD
 
 Navigate to **Configure → Connections → New Connection** and create an OPC-UA connection:
 
-![OPC-UA Connection Setup](./assets/image.png)
+![OPC-UA Connection Setup](./assets/opcua-connection-setup.png)
 
 Then go to the **Inputs** tab and browse for available data points to verify the connection:
 
-![OPC-UA Inputs Browse](./assets/image-1.png)
+![OPC-UA Inputs Browse](./assets/opcua-inputs-browse.png)
 
 > [!NOTE]
 > The **Inputs** tab acts as a catalog of available tags on this connection. Tags must be registered here before they can be mapped in model instances.
@@ -121,11 +121,11 @@ Then go to the **Inputs** tab and browse for available data points to verify the
 
 Navigate to **Configure → Connections → New Connection** and create a TimescaleDB connection:
 
-![TimescaleDB Connection Setup](./assets/image-2.png)
+![TimescaleDB Connection Setup](./assets/timescaledb-connection-setup.png)
 
 Then go to the **Outputs** tab and add a table definition for data storage:
 
-![TimescaleDB Output Table](./assets/image-3.png)
+![TimescaleDB Output Table](./assets/timescaledb-output-table.png)
 
 ---
 
@@ -133,7 +133,7 @@ Then go to the **Outputs** tab and add a table definition for data storage:
 
 Navigate to **Configure → Models → New Model** and define your data model:
 
-![Data Model Creation](./assets/image-4.png)
+![Data Model Creation](./assets/data-model-creation.png)
 
 ---
 
@@ -141,12 +141,12 @@ Navigate to **Configure → Models → New Model** and define your data model:
 
 Navigate to **Configure → Instances → New Instance** and create an instance of your model:
 
-![Instance Creation](./assets/image-5.png)
+![Instance Creation](./assets/instance-creation.png)
 
 > [!NOTE]
 > Select the OPC-UA connection and browse for the data points you want to read. Once selected, **drag and drop** the data points onto the corresponding model attributes.
 >
-> ![Drag and Drop Mapping](./assets/image-6.png)
+> ![Drag and Drop Mapping](./assets/drag-drop-mapping.png)
 
 ---
 
@@ -154,26 +154,26 @@ Navigate to **Configure → Instances → New Instance** and create an instance 
 
 Navigate to **Configure → Pipelines → New Pipeline** to set up the data flow from OPC-UA to TimescaleDB:
 
-![Pipeline Creation](./assets/image-7.png)
+![Pipeline Creation](./assets/pipeline-creation.png)
 
 > [!WARNING]
 > Make sure to select **Build Flow**, not **Empty Pipeline**.
 
 Configure the source (OPC-UA) and destination (TimescaleDB):
 
-![Pipeline Source & Destination](./assets/image-8.png)
+![Pipeline Source & Destination](./assets/pipeline-source-destination.png)
 
 Add TimescaleDB as the output target:
 
-![TimescaleDB Target](./assets/image-9.png)
+![TimescaleDB Target](./assets/timescaledb-target.png)
 
 Configure the trigger (default timer settings work fine for testing):
 
-![Pipeline Trigger](./assets/image-10.png)
+![Pipeline Trigger](./assets/pipeline-trigger.png)
 
 Finally, **Save** and **Enable** the flow:
 
-![Enable Flow](./assets/image-11.png)
+![Enable Flow](./assets/enable-flow.png)
 
 ---
 
